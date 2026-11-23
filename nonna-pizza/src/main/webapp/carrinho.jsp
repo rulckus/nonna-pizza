@@ -26,7 +26,7 @@
 <header class="cabecalho">
     <div class="container">
         <a href="landing.jsp" class="marca">
-            <span class="marca-selo" aria-hidden="true">N</span>
+            <img src="${pageContext.request.contextPath}/img/logo.png" alt="Nonna Pizza" width="36" height="36">
             <span>Nonna<small>PIZZA</small></span>
         </a>
         <nav class="menu-topo" aria-label="Principal">
@@ -101,7 +101,7 @@
 <footer class="rodape">
     <div class="container">
         <a href="landing.html" class="marca">
-            <span class="marca-selo" aria-hidden="true">N</span>
+            <img src="${pageContext.request.contextPath}/img/logo.png" alt="Nonna Pizza" width="32" height="32">
             Nonna Pizza
         </a>
         <p>&copy; 2026 Nonna Pizza. Todos os direitos reservados.</p>

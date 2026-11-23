@@ -30,7 +30,7 @@
     color: white;
     background:
         linear-gradient(90deg, rgba(36, 18, 12, 0.96) 20%, rgba(36, 18, 12, 0.35) 75%),
-        radial-gradient(ellipse at 80% 40%, #c9722a 0%, #7a2f12 40%, #2e1a12 85%);
+        url("../img/hero.jpg") center / cover;
 }
 
 .hero-selo {
@@ -263,7 +263,7 @@
 .foto-forno {
     min-height: 420px;
     border-radius: 20px;
-    background: radial-gradient(ellipse at 50% 70%, #f2a03a 0%, #b8461a 30%, #3a1a0e 70%);
+    background: url("../img/forno.jpg") center / cover;
 }
 
 /* ===== DEPOIMENTOS ===== */

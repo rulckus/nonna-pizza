@@ -193,6 +193,7 @@ public class PizzaDao {
             pizza.setTipo(resultSet.getString("tipo"));
             pizza.setValor(resultSet.getBigDecimal("valor"));
             pizza.setDescricao(resultSet.getString("descricao"));
+            pizza.setImage(resultSet.getString("foto"));
 
 
             System.out.println("Pizza encontrada com sucesso " + pizzaId);

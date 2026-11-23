@@ -16,7 +16,7 @@
     padding: 48px;
     background:
         linear-gradient(0deg, rgba(15, 8, 5, 0.85), rgba(15, 8, 5, 0.1) 60%),
-        radial-gradient(circle at 45% 40%, #d9822b 0%, #6b2d10 30%, #2a150d 70%);
+        url("../img/salao.jpg") center / cover;
 }
 
 .auth-visual blockquote {

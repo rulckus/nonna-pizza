@@ -66,6 +66,7 @@ public class CarrinhoServlet extends HttpServlet {
             if (p == null) return null;
             item.setNome(p.getSabor());
             item.setPreco(p.getValor());
+            if (p.getImage() != null) item.setFoto("/img/" + p.getImage());
         }
          else {
             return null;

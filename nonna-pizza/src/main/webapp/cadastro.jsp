@@ -22,7 +22,7 @@
 
     <section class="auth-painel">
         <div class="auth-marca">
-            <span class="marca-selo" aria-hidden="true">N</span>
+            <img src="${pageContext.request.contextPath}/img/logo.png" alt="Nonna Pizza" width="52" height="52">
             <strong>Nonna Pizza</strong>
             <span>Bem-vindo</span>
         </div>
