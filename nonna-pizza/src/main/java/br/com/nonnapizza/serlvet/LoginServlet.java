@@ -52,9 +52,9 @@ public class LoginServlet extends HttpServlet {
 
             resp.sendRedirect("/landing");
         } else{
-            req.setAttribute("message", "Credenciais invalida");
+            req.setAttribute("message", "Email ou senha incorretos");
 
-            req.getRequestDispatcher("login.html").forward(req,resp);
+            req.getRequestDispatcher("login.jsp").forward(req,resp);
         }
 
 //        if (isValidUser) {
@@ -66,7 +66,7 @@ public class LoginServlet extends HttpServlet {
 //            } else{
 //                req.setAttribute("message", "Credenciais invalida");
 //
-//                req.getRequestDispatcher("login.html").forward(req,resp);
+//                req.getRequestDispatcher("login.jsp").forward(req,resp);
 //            }
 
 

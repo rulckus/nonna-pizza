@@ -13,12 +13,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/cliente.css">
+    <link rel="icon" type="image/png" href="${pageContext.request.contextPath}/img/logo.png">
 </head>
 <body class="pagina-cliente">
 
 <header class="cabecalho">
     <div class="container">
-        <a href="landing.jsp" class="marca">
+        <a href="/landing" class="marca">
             <img src="${pageContext.request.contextPath}/img/logo.png" alt="Nonna Pizza" width="36" height="36">
             <span>Nonna<small>PIZZA</small></span>
         </a>
@@ -78,7 +79,7 @@
 
 <footer class="rodape">
     <div class="container">
-        <a href="landing.html" class="marca">
+        <a href="/landing" class="marca">
             <img src="${pageContext.request.contextPath}/img/logo.png" alt="Nonna Pizza" width="32" height="32">
             Nonna Pizza
         </a>

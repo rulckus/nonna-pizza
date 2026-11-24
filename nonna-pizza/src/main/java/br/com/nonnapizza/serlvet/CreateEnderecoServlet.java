@@ -38,7 +38,7 @@ public class CreateEnderecoServlet extends HttpServlet {
         Cliente cliente = (Cliente) request.getSession().getAttribute("loggeduser");
 
         if (cliente == null) {
-            response.sendRedirect("/login.html");
+            response.sendRedirect("/login.jsp");
         }else {
             EnderecoDao enderecoDao = new EnderecoDao();
 

@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/auth.css">
+    <link rel="icon" type="image/png" href="${pageContext.request.contextPath}/img/logo.png">
 </head>
 <body>
 
@@ -21,14 +24,13 @@
 
     <section class="auth-painel">
         <div class="auth-marca">
-            <a href="landing.jsp">
+            <a href="/landing">
                 <img src="img/logo.png" alt="Nonna Pizza" width="52" height="52">
             </a>
             <strong>Nonna Pizza</strong>
             <span>Que bom te ver de novo</span>
         </div>
 
-        <p class="erro-form" id="erro" role="alert" hidden>E-mail ou senha incorretos.</p>
 
         <form action="login" method="post" class="auth-form">
             <div>
@@ -39,7 +41,7 @@
                 <label for="senha">Senha</label>
                 <input type="password" name="senha" id="senha" placeholder="Sua senha" autocomplete="current-password" required>
             </div>
-
+            <span>${requestScope.message}</span>
             <button type="submit" class="btn btn-primario">Entrar</button>
         </form>
 
@@ -47,8 +49,5 @@
     </section>
 </main>
 
-<script>
-    if (location.search.includes("erro")) document.getElementById("erro").hidden = false;
-</script>
 </body>
 </html>

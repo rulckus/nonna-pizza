@@ -23,7 +23,7 @@ public class CheckoutServlet extends HttpServlet {
         Cliente cliente = (Cliente) req.getSession().getAttribute("loggeduser");
 
         if (cliente == null) {
-            req.getRequestDispatcher("login.html").forward(req, resp);
+            req.getRequestDispatcher("login.jsp").forward(req, resp);
             return;
         }
 

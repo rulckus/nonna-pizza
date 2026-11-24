@@ -43,7 +43,7 @@ public class EnderecoDao {
     }
 
     public List<Endereco> listarEnderecos(String id){
-        String SQL = "SELECT * FROM ENDERECO WHERE ID_CLIENTE = ?";
+        String SQL = "SELECT * FROM ENDERECO WHERE ID_CLIENTE = ? AND (EXCLUIDA = FALSE OR EXCLUIDA IS NULL)";
 
         try {
             Connection connection = ConnectionPoolConfig.getConnection();
@@ -84,7 +84,7 @@ public class EnderecoDao {
 
     public void deleteEnderecoById(String id) {
 
-        String SQL = "DELETE ENDERECO WHERE ID_ENDERECO = ?";
+        String SQL = "UPDATE ENDERECO SET EXCLUIDA= TRUE WHERE ID_ENDERECO = ?";
 
         try {
 

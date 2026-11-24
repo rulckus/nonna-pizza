@@ -23,7 +23,7 @@ public class ListEnderecosServlet extends HttpServlet {
         Cliente clienteLogado = (Cliente) req.getSession().getAttribute("loggeduser");
 
         if (clienteLogado == null) {
-            req.getRequestDispatcher("login.html").forward(req, resp);
+            req.getRequestDispatcher("login.jsp").forward(req, resp);
         }else {
             List<Endereco> enderecos = new EnderecoDao().listarEnderecos(clienteLogado.getId());
 

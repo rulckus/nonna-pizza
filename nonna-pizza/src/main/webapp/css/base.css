@@ -136,3 +136,17 @@ img {
 .busca:focus-within {
     outline: 2px solid var(--vinho);
 }
+
+.msg-erro {
+    display: block;
+    margin: 0 0 16px;
+    padding: 10px 14px;
+    background: rgba(220, 53, 69, 0.15);
+    border: 1px solid #e05c5c;
+    border-left: 4px solid #e05c5c;
+    border-radius: 8px;
+    color: #000000;
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.4;
+}

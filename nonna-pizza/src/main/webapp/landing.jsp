@@ -13,12 +13,13 @@
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/cliente.css">
     <link rel="stylesheet" href="css/landing.css">
+    <link rel="icon" type="image/png" href="${pageContext.request.contextPath}/img/logo.png">
 </head>
 <body class="pagina-cliente landing">
 
 <header class="cabecalho">
     <div class="container">
-        <a href="landing.jsp" class="marca">
+        <a href="/landing" class="marca">
             <img src="${pageContext.request.contextPath}/img/logo.png" alt="Nonna Pizza" width="36" height="36">
             <span>Nonna<small>PIZZA</small></span>
         </a>
@@ -28,11 +29,11 @@
                     <a href="/cardapio">Cardápio</a>
                     <a href="/historico">Meus pedidos</a>
                     <a href="/enderecos">Minha conta</a>
-                    <a href="login.html" class="btn btn-primario btn-pilula">Entrar</a>
+                    <a href="login.jsp" class="btn btn-primario btn-pilula">Entrar</a>
                 </c:when>
                 <c:otherwise>
                     <a href="/cardapio">Cardápio</a>
-                    <a href="login.html" class="btn btn-primario btn-pilula">Entrar</a>
+                    <a href="login.jsp" class="btn btn-primario btn-pilula">Entrar</a>
                 </c:otherwise>
             </c:choose>
         </nav>
@@ -190,7 +191,7 @@
 
 <footer class="rodape">
     <div class="container">
-        <a href="landing.html" class="marca">
+        <a href="/landing" class="marca">
             <img src="${pageContext.request.contextPath}/img/logo.png" alt="Nonna Pizza" width="32" height="32">
             Nonna Pizza
         </a>

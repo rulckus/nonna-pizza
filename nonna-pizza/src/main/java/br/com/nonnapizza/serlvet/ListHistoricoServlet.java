@@ -23,7 +23,7 @@ public class ListHistoricoServlet extends HttpServlet {
         Cliente clienteLogado = (Cliente) req.getSession().getAttribute("loggeduser");
 
         if (clienteLogado == null) {
-            resp.sendRedirect("/login.html");
+            resp.sendRedirect("/login.jsp");
         }else {
             List<PedidoHistorico> pedidos = new PedidoDao().listarPedidos(clienteLogado.getId());
 

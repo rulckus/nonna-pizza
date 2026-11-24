@@ -1,8 +1,6 @@
 CREATE TABLE CLIENTE(ID_CLIENTE INT AUTO_INCREMENT PRIMARY KEY, NOME VARCHAR(60), EMAIL VARCHAR(60), TELEFONE VARCHAR(30), SENHA VARCHAR(50));
 
-CREATE TABLE ENDERECO(ID_ENDERECO INT AUTO_INCREMENT PRIMARY KEY, RUA VARCHAR(60), NUMERO VARCHAR(10), COMPLEMENTO VARCHAR(60), CEP VARCHAR(10), BAIRRO VARCHAR(30), CIDADE VARCHAR(30), ID_CLIENTE INT, FOREIGN KEY (ID_CLIENTE) REFERENCES CLIENTE(ID_CLIENTE));
-
-CREATE TABLE PRODUTOS(ID_PRODUTO INT AUTO_INCREMENT PRIMARY KEY, NOME VARCHAR(64), TIPO VARCHAR(32), VALOR FLOAT, DESCRICAO VARCHAR(300), FOTO VARCHAR(300));
+CREATE TABLE ENDERECO(ID_ENDERECO INT AUTO_INCREMENT PRIMARY KEY, RUA VARCHAR(60), NUMERO VARCHAR(10), COMPLEMENTO VARCHAR(60), CEP VARCHAR(10), BAIRRO VARCHAR(30), CIDADE VARCHAR(30), EXCLUIDA BOOLEAN, ID_CLIENTE INT, FOREIGN KEY (ID_CLIENTE) REFERENCES CLIENTE(ID_CLIENTE));
 
 CREATE TABLE PIZZAS(ID_PIZZA INT AUTO_INCREMENT PRIMARY KEY, SABOR VARCHAR(64), TIPO VARCHAR(32), VALOR FLOAT, DESCRICAO VARCHAR(300), FOTO VARCHAR(300), DISPONIBILIDADE BOOLEAN, EXCLUIDA BOOLEAN);
 
@@ -10,16 +8,6 @@ CREATE TABLE PIZZAIOLO(ID_PIZZAIOLO INT AUTO_INCREMENT PRIMARY KEY, NOME VARCHAR
 
 CREATE TABLE PAGAMENTO(ID_PAGAMENTO INT AUTO_INCREMENT PRIMARY KEY, FORMAPAGAMENTO VARCHAR(32));
 
-CREATE TABLE itens_pedido (
-    id_itenspedido  BIGINT PRIMARY KEY AUTO_INCREMENT,
-    id_pedido       BIGINT NOT NULL,
-    id_pizza        BIGINT NULL,
-    id_produto      BIGINT NULL,
-    quantidade      INT NOT NULL CHECK (quantidade > 0),
-    preco_unitario  DECIMAL(10,2) NOT NULL,
-    FOREIGN KEY (id_pedido)  REFERENCES pedido(id_pedido),
-    FOREIGN KEY (id_pizza)   REFERENCES pizza(id_pizza)
-);
 
 CREATE TABLE pedido (
     id_pedido     BIGINT PRIMARY KEY AUTO_INCREMENT,
@@ -34,26 +22,37 @@ CREATE TABLE pedido (
     FOREIGN KEY (id_pagamento) REFERENCES pagamento(id_pagamento)
 );
 
-INSERT INTO pizzas (sabor, tipo, valor, descricao, foto, disponibilidade)
-VALUES ('Calabresa', 'Salgada', 49.90, 'Molho de tomate, mozarela, calabresa fatiada e cebola', 'calabresa.jpg', TRUE);
+CREATE TABLE itens_pedido (
+    id_itenspedido  BIGINT PRIMARY KEY AUTO_INCREMENT,
+    id_pedido       BIGINT NOT NULL,
+    id_pizza        BIGINT NULL,
+    id_produto      BIGINT NULL,
+    quantidade      INT NOT NULL CHECK (quantidade > 0),
+    preco_unitario  DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (id_pedido)  REFERENCES pedido(id_pedido),
+    FOREIGN KEY (id_pizza)   REFERENCES pizzas(id_pizza)
+);
 
-INSERT INTO pizzas (sabor, tipo, valor, descricao, id_tamanho, foto, disponibilidade) 
-VALUES ('Margherita', 'Salgada', 45.00, 'Molho de tomate, mozarela, manjericão fresco e azeite', 'margherita.jpg', TRUE);
+INSERT INTO pizzas (sabor, tipo, valor, descricao, foto, disponibilidade, excluida)
+VALUES ('Calabresa', 'Salgada', 49.90, 'Molho de tomate, mozarela, calabresa fatiada e cebola', 'calabresa.jpg', TRUE, FALSE);
 
-INSERT INTO pizzas (sabor, tipo, valor, descricao, id_tamanho, foto, disponibilidade) 
-VALUES ('Quatro Queijos', 'Salgada', 58.50, 'Molho de tomate, mozarela, provolone, parmesão e gorgonzola', 'quatro_queijos.jpg', TRUE);
+INSERT INTO pizzas (sabor, tipo, valor, descricao, foto, disponibilidade, excluida)
+VALUES ('Margherita', 'Salgada', 45.00, 'Molho de tomate, mozarela, manjericão fresco e azeite', 'margherita.jpg', TRUE, FALSE);
 
-INSERT INTO pizzas (sabor, tipo, valor, descricao, id_tamanho, foto, disponibilidade) 
-VALUES ('Frango com Catupiry', 'Salgada', 52.00, 'Molho de tomate, mozarela, frango desfiado e catupiry original', 'frango_catupiry.jpg', TRUE);
+INSERT INTO pizzas (sabor, tipo, valor, descricao, foto, disponibilidade, excluida)
+VALUES ('Quatro Queijos', 'Salgada', 58.50, 'Molho de tomate, mozarela, provolone, parmesão e gorgonzola', 'quatro_queijos.jpg', TRUE, FALSE);
 
-INSERT INTO pizzas (sabor, tipo, valor, descricao, id_tamanho, foto, disponibilidade) 
-VALUES ('Chocolate com Morango', 'Doce', 55.00, 'Cobertura de chocolate cremoso com morangos frescos fatiados', 'choco_morango.jpg', FALSE);
+INSERT INTO pizzas (sabor, tipo, valor, descricao, foto, disponibilidade, excluida)
+VALUES ('Frango com Catupiry', 'Salgada', 52.00, 'Molho de tomate, mozarela, frango desfiado e catupiry original', 'frango_catupiry.jpg', TRUE, FALSE);
+
+INSERT INTO pizzas (sabor, tipo, valor, descricao, foto, disponibilidade, excluida)
+VALUES ('Chocolate com Morango', 'Doce', 55.00, 'Cobertura de chocolate cremoso com morangos frescos fatiados', 'choco_morango.jpg', FALSE, FALSE);
 
 INSERT INTO PAGAMENTO (FORMAPAGAMENTO)
-VALUES ('CARTAO DE CREDITO')
+VALUES ('CARTAO DE CREDITO');
 
 INSERT INTO PAGAMENTO (FORMAPAGAMENTO)
-VALUES ('PIX')
+VALUES ('PIX');
 
 INSERT INTO PIZZAIOLO (NOME, SENHA, EMAIL)
-VALUES('FRED', 'adm1234', 'adm@gmail')
+VALUES('FRED', 'adm1234', 'adm@gmail');

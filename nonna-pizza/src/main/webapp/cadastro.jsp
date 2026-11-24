@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 <head>
     <meta charset="UTF-8">
@@ -10,6 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/auth.css">
+    <link rel="icon" type="image/png" href="${pageContext.request.contextPath}/img/logo.png">
 </head>
 <body>
 
@@ -27,8 +29,6 @@
             <span>Bem-vindo</span>
         </div>
 
-        <p class="erro-form" id="erro" role="alert" hidden>Este e-mail já está cadastrado.</p>
-
         <form action="create-cliente" method="post" class="auth-form">
             <div>
                 <label for="nome">Nome</label>
@@ -37,11 +37,11 @@
             <div>
                 <label for="email">Email</label>
                 <input type="email" name="email" id="email" placeholder="voce@email.com" autocomplete="email" required>
-                <span>${requestScope.message}</span>
+                <span class="msg-erro">${requestScope.message}</span>
             </div>
             <div>
                 <label for="telefone">Telefone</label>
-                <input type="tel" name="telefone" id="telefone" placeholder="(11) 99999-9999" autocomplete="tel" required>
+                <input type="tel" name="telefone" id="telefone" placeholder="(11) 99999-9999" autocomplete="tel" minlength="11" maxlength="11" required>
             </div>
             <div>
                 <label for="senha">Senha</label>
@@ -51,12 +51,9 @@
             <button type="submit" class="btn btn-primario">Cadastrar</button>
         </form>
 
-        <p class="auth-troca">Já tem uma conta? <a href="login.html">Faça login</a></p>
+        <p class="auth-troca">Já tem uma conta? <a href="login.jsp">Faça login</a></p>
     </section>
 </main>
 
-<script>
-    if (location.search.includes("erro")) document.getElementById("erro").hidden = false;
-</script>
 </body>
 </html>

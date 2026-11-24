@@ -20,7 +20,7 @@ public class AuthenticationFilter implements Filter {
         if (isUserLoggedOn(httpServletRequest)){
             servletRequest.setAttribute("message", "usuario não autenticado");
 
-            servletRequest.getRequestDispatcher("login.html").forward(httpServletRequest, servletResponse);
+            servletRequest.getRequestDispatcher("login.jsp").forward(httpServletRequest, servletResponse);
         } else  {
             chain.doFilter(servletRequest, servletResponse);
         }

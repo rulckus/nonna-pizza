@@ -12,6 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/admin.css">
+    <link rel="icon" type="image/png" href="${pageContext.request.contextPath}/img/logo.png">
 </head>
 <body>
 

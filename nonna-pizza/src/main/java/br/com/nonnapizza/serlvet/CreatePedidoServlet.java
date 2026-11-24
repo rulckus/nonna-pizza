@@ -22,7 +22,7 @@ public class CreatePedidoServlet extends HttpServlet {
         Cliente cliente = (Cliente) session.getAttribute("loggeduser");
         Carrinho carrinho = (Carrinho) session.getAttribute("carrinho");
 
-        if (cliente == null) { resp.sendRedirect("login.html"); return; }
+        if (cliente == null) { resp.sendRedirect("login.jsp"); return; }
         if (carrinho == null || carrinho.isVazio()) { resp.sendRedirect("carrinho"); return; }
 
         String idEndereco = req.getParameter("endereco");
