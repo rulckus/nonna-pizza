@@ -37,7 +37,7 @@
             <div>
                 <label for="email">Email</label>
                 <input type="email" name="email" id="email" placeholder="voce@email.com" autocomplete="email" required>
-                <span class="msg-erro">${requestScope.message}</span>
+                <span>${requestScope.message}</span>
             </div>
             <div>
                 <label for="telefone">Telefone</label>

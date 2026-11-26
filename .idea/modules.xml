@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/nonna-pizza.iml" filepath="$PROJECT_DIR$/.idea/nonna-pizza.iml" />
+      <module fileurl="file://$PROJECT_DIR$/nonna-pizza/nonna-pizza.iml" filepath="$PROJECT_DIR$/nonna-pizza/nonna-pizza.iml" />
     </modules>
   </component>
 </project>

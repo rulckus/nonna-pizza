@@ -43,7 +43,7 @@ public class PizzaDao {
     }
 
     public List<Pizza> listarPizzas(){
-        String SQL = "SELECT * FROM PIZZAS WHERE EXCLUIDA = FALSE";
+        String SQL = "SELECT * FROM PIZZAS WHERE EXCLUIDA = FALSE OR EXCLUIDA IS NULL";
 
         try {
             Connection connection = ConnectionPoolConfig.getConnection();
